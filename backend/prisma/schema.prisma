@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Mode {
+  DESK
+  GYM
+  AUTO
+}
+
+enum WorkoutType {
+  STRENGTH
+  CARDIO
+  HYBRID
+}
+
+enum Intensity {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum Channel {
+  EMAIL
+  SMS
+}
+
+enum DeliveryStatus {
+  SCHEDULED
+  SENT
+  FAILED
+}
+
+model User {
+  id          String       @id @default(cuid())
+  email       String       @unique
+  phone       String?
+  password    String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  preferences Preference?
+  workouts    Workout[]
+  deliveries  DeliveryLog[]
+}
+
+model Preference {
+  id               String     @id @default(cuid())
+  userId           String     @unique
+  mode             Mode
+  workoutType      WorkoutType
+  intensity        Intensity
+  lengthMinutes    Int
+  activeDays       String[]
+  weekdayWindow    Json
+  weekendWindow    Json
+  emailEnabled     Boolean    @default(true)
+  smsEnabled       Boolean    @default(false)
+  lastMuscleGroups String[]   @default([])
+  user             User       @relation(fields: [userId], references: [id])
+}
+
+model Workout {
+  id           String      @id @default(cuid())
+  userId       String
+  mode         Mode
+  category     String
+  workoutType  WorkoutType
+  payload      Json
+  deliveredAt  DateTime?
+  createdAt    DateTime    @default(now())
+  user         User        @relation(fields: [userId], references: [id])
+  deliveries   DeliveryLog[]
+}
+
+model DeliveryLog {
+  id            String         @id @default(cuid())
+  userId        String
+  workoutId     String
+  channel       Channel
+  status        DeliveryStatus @default(SCHEDULED)
+  scheduledFor  DateTime
+  sentAt        DateTime?
+  meta          Json?
+  user          User           @relation(fields: [userId], references: [id])
+  workout       Workout        @relation(fields: [workoutId], references: [id])
+}
+
+model Exercise {
+  id         String   @id @default(cuid())
+  name       String
+  mode       Mode
+  category   String
+  equipment  String?
+  defaultSet String
+  difficulty String?
+  isActive   Boolean  @default(true)
+}
+
