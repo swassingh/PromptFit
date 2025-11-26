@@ -15,20 +15,29 @@
           <p class="text-sm text-slate-400">Gemini 2.5 Flash-powered operations</p>
         </div>
 
-        <div>
-          <label for="userEmail" class="block text-xs uppercase tracking-wide text-slate-400 mb-2">Your Email</label>
+        <div class="space-y-2">
+          <label class="block text-xs uppercase tracking-wide text-slate-400">Sign in / Sign up</label>
           <input
             type="email"
             id="userEmail"
             placeholder="your-email@example.com"
             value=""
-            class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-sm mb-2"
+            class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-sm"
           />
+          <input
+            type="password"
+            id="userPassword"
+            placeholder="your password"
+            class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-sm"
+          />
+          <p class="text-[11px] text-slate-500">
+            First time here? Use any email + password and we’ll create your account with default workout settings.
+          </p>
           <button
             id="loadDataBtn"
             class="w-full py-2 rounded bg-blue-500 text-white font-semibold hover:bg-blue-400 transition text-sm"
           >
-            Load My Data
+            Sign in / Create account
           </button>
         </div>
         <div>
@@ -45,20 +54,106 @@
           <button id="skipBtn" class="w-full py-2 rounded border border-slate-600 hover:border-red-400 hover:text-red-300 transition">Skip Today</button>
         </div>
 
-        <div id="userInfo" class="space-y-2 hidden">
+        <div id="userInfo" class="space-y-3 hidden">
           <p class="text-xs uppercase tracking-wide text-slate-400">Your Preferences</p>
-          <div class="text-sm text-slate-300">
+          <div class="text-sm text-slate-300 space-y-1">
             <p><span class="text-slate-500">Mode:</span> <span id="userMode">--</span></p>
             <p><span class="text-slate-500">Type:</span> <span id="userType">--</span></p>
             <p><span class="text-slate-500">Intensity:</span> <span id="userIntensity">--</span></p>
-          </div>
-        </div>
-        <div class="space-y-2">
-          <p class="text-xs uppercase tracking-wide text-slate-400">Delivery Window</p>
-          <div class="text-sm text-slate-300">
             <p><span class="text-slate-500">Weekdays:</span> <span id="weekdayWindow">--</span></p>
             <p><span class="text-slate-500">Weekends:</span> <span id="weekendWindow">--</span></p>
           </div>
+
+          <button
+            id="togglePrefsBtn"
+            class="mt-2 w-full py-1.5 rounded border border-slate-600 text-xs text-slate-200 hover:border-emerald-400 hover:text-emerald-300 transition"
+          >
+            Edit preferences
+          </button>
+
+          <form id="prefsForm" class="mt-2 space-y-2 text-xs bg-slate-900 border border-slate-700 rounded-lg p-3 hidden">
+            <div class="grid grid-cols-2 gap-2">
+              <label class="space-y-1">
+                <span class="block text-slate-400">Mode</span>
+                <select id="prefMode" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1">
+                  <option value="DESK">DESK</option>
+                  <option value="GYM">GYM</option>
+                  <option value="AUTO">AUTO</option>
+                </select>
+              </label>
+              <label class="space-y-1">
+                <span class="block text-slate-400">Type</span>
+                <select id="prefType" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1">
+                  <option value="STRENGTH">STRENGTH</option>
+                  <option value="CARDIO">CARDIO</option>
+                  <option value="HYBRID">HYBRID</option>
+                </select>
+              </label>
+              <label class="space-y-1">
+                <span class="block text-slate-400">Intensity</span>
+                <select id="prefIntensity" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1">
+                  <option value="BEGINNER">BEGINNER</option>
+                  <option value="INTERMEDIATE">INTERMEDIATE</option>
+                  <option value="ADVANCED">ADVANCED</option>
+                </select>
+              </label>
+              <label class="space-y-1">
+                <span class="block text-slate-400">Length (min)</span>
+                <input id="prefLength" type="number" min="5" max="120" step="5" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1" />
+              </label>
+            </div>
+
+            <label class="space-y-1 block">
+              <span class="block text-slate-400">Active days (comma separated)</span>
+              <input id="prefActiveDays" type="text" placeholder="Mon, Wed, Fri" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1" />
+            </label>
+
+            <div class="grid grid-cols-2 gap-2">
+              <label class="space-y-1">
+                <span class="block text-slate-400">Weekday start</span>
+                <input id="prefWeekdayStart" type="time" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1" />
+              </label>
+              <label class="space-y-1">
+                <span class="block text-slate-400">Weekday end</span>
+                <input id="prefWeekdayEnd" type="time" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1" />
+              </label>
+              <label class="space-y-1">
+                <span class="block text-slate-400">Weekend start</span>
+                <input id="prefWeekendStart" type="time" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1" />
+              </label>
+              <label class="space-y-1">
+                <span class="block text-slate-400">Weekend end</span>
+                <input id="prefWeekendEnd" type="time" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1" />
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <label class="inline-flex items-center gap-1">
+                <input id="prefEmailEnabled" type="checkbox" class="rounded border-slate-600 bg-slate-800" />
+                <span class="text-slate-300">Email</span>
+              </label>
+              <label class="inline-flex items-center gap-1">
+                <input id="prefSmsEnabled" type="checkbox" class="rounded border-slate-600 bg-slate-800" />
+                <span class="text-slate-300">SMS</span>
+              </label>
+            </div>
+
+            <div class="flex gap-2 pt-2">
+              <button
+                type="submit"
+                class="flex-1 py-1.5 rounded bg-emerald-500 text-emerald-950 font-semibold hover:bg-emerald-400 transition"
+              >
+                Save
+              </button>
+              <button
+                type="button"
+                id="cancelPrefsBtn"
+                class="flex-1 py-1.5 rounded border border-slate-600 text-slate-200 hover:border-slate-400 transition"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
         </div>
 
         <nav class="space-y-3">
@@ -287,9 +382,13 @@
 
       let analyticsData = null;
 
-      async function loadUserData(email) {
+      async function loadUserData(email, password) {
         try {
-          const response = await fetch(`${API_BASE}/users/by-email?email=${encodeURIComponent(email)}`);
+          const response = await fetch(`${API_BASE}/users/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+          });
           if (!response.ok) {
             throw new Error(`Failed to load user data: ${response.statusText}`);
           }
@@ -347,6 +446,35 @@
         }
         
         document.getElementById('userInfo').classList.remove('hidden');
+
+        // Populate editable form
+        const modeSelect = document.getElementById('prefMode');
+        const typeSelect = document.getElementById('prefType');
+        const intensitySelect = document.getElementById('prefIntensity');
+        const lengthInput = document.getElementById('prefLength');
+        const activeDaysInput = document.getElementById('prefActiveDays');
+        const weekdayStartInput = document.getElementById('prefWeekdayStart');
+        const weekdayEndInput = document.getElementById('prefWeekdayEnd');
+        const weekendStartInput = document.getElementById('prefWeekendStart');
+        const weekendEndInput = document.getElementById('prefWeekendEnd');
+        const emailEnabledInput = document.getElementById('prefEmailEnabled');
+        const smsEnabledInput = document.getElementById('prefSmsEnabled');
+
+        if (modeSelect) modeSelect.value = prefs.mode || 'DESK';
+        if (typeSelect) typeSelect.value = prefs.workoutType || 'STRENGTH';
+        if (intensitySelect) intensitySelect.value = prefs.intensity || 'BEGINNER';
+        if (lengthInput) lengthInput.value = prefs.lengthMinutes || 20;
+        if (activeDaysInput && Array.isArray(prefs.activeDays)) {
+          activeDaysInput.value = prefs.activeDays.join(', ');
+        }
+
+        if (weekdayStartInput && weekdayWin?.start) weekdayStartInput.value = weekdayWin.start;
+        if (weekdayEndInput && weekdayWin?.end) weekdayEndInput.value = weekdayWin.end;
+        if (weekendStartInput && weekendWin?.start) weekendStartInput.value = weekendWin.start;
+        if (weekendEndInput && weekendWin?.end) weekendEndInput.value = weekendWin.end;
+
+        if (emailEnabledInput) emailEnabledInput.checked = !!prefs.emailEnabled;
+        if (smsEnabledInput) smsEnabledInput.checked = !!prefs.smsEnabled;
       }
 
       function displayWorkouts() {
@@ -359,20 +487,70 @@
         container.innerHTML = '';
         analyticsData.workouts.slice(0, 10).forEach(workout => {
           const date = new Date(workout.createdAt);
+          const completed = !!workout.completedAt;
           const workoutEl = document.createElement('div');
-          workoutEl.className = 'bg-slate-800 rounded p-3 border border-slate-700';
+          workoutEl.className = 'bg-slate-800 rounded p-3 border border-slate-700 flex items-center justify-between gap-3';
+
+          const statusLabel = completed
+            ? '<span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/40">✓ Completed</span>'
+            : workout.deliveredAt
+              ? '<span class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/40">✓ Delivered</span>'
+              : '<span class="text-[11px] px-2 py-0.5 rounded-full bg-yellow-500/10 text-yellow-300 border border-yellow-500/40">Pending</span>';
+
           workoutEl.innerHTML = `
-            <div class="flex items-center justify-between">
-              <div>
-                <p class="font-semibold">${workout.category} - ${workout.workoutType}</p>
-                <p class="text-xs text-slate-400">${workout.mode} • ${date.toLocaleDateString()}</p>
-              </div>
-              <div class="text-right">
-                ${workout.deliveredAt ? '<span class="text-xs text-emerald-400">✓ Delivered</span>' : '<span class="text-xs text-yellow-400">Pending</span>'}
-              </div>
+            <div>
+              <p class="font-semibold text-sm">${workout.category} - ${workout.workoutType}</p>
+              <p class="text-[11px] text-slate-400">${workout.mode} • ${date.toLocaleDateString()}</p>
+              <div class="mt-1">${statusLabel}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              ${
+                completed
+                  ? '<span class="text-[11px] text-emerald-400">Nice work!</span>'
+                  : `<button
+                      class="mark-complete px-2 py-1 rounded bg-emerald-500 text-emerald-950 text-xs font-semibold hover:bg-emerald-400 transition"
+                      data-workout-id="${workout.id}"
+                    >
+                      Mark complete
+                    </button>`
+              }
             </div>
           `;
           container.appendChild(workoutEl);
+        });
+
+        // Wire up mark-complete buttons
+        container.querySelectorAll('.mark-complete').forEach((btn) => {
+          btn.addEventListener('click', async (event) => {
+            const button = event.currentTarget;
+            const workoutId = button.getAttribute('data-workout-id');
+            if (!workoutId || !userData?.id) return;
+            button.disabled = true;
+            const originalText = button.textContent || 'Mark complete';
+            button.textContent = 'Saving...';
+            try {
+              const response = await fetch(`${API_BASE}/workouts/complete`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ workoutId })
+              });
+              if (!response.ok) {
+                const text = await response.text();
+                throw new Error(text || 'Failed to mark complete');
+              }
+              // Refresh analytics/workouts to reflect completion state
+              await loadAnalytics(userData.id);
+              displayWorkouts();
+              transformUserDataToDashboard();
+              updateDashboard(currentRegion);
+            } catch (err) {
+              console.error('Failed to mark workout complete', err);
+              alert('Failed to mark workout complete. Please try again.');
+            } finally {
+              button.textContent = originalText;
+              button.disabled = false;
+            }
+          });
         });
       }
 
@@ -709,17 +887,18 @@
 
         document.getElementById('loadDataBtn').addEventListener('click', async () => {
           const email = document.getElementById('userEmail').value;
-          if (!email) {
-            alert('Please enter your email address');
+          const password = document.getElementById('userPassword').value;
+          if (!email || !password) {
+            alert('Please enter your email and password');
             return;
           }
           const btn = document.getElementById('loadDataBtn');
-          btn.textContent = 'Loading...';
+          btn.textContent = 'Signing in...';
           btn.disabled = true;
           
-          const result = await loadUserData(email);
+          const result = await loadUserData(email, password);
           
-          btn.textContent = 'Load My Data';
+          btn.textContent = 'Sign in / Create account';
           btn.disabled = false;
           
           if (result) {
@@ -781,6 +960,86 @@
         document.getElementById('skipBtn').addEventListener('click', () => {
           alert('Marked today as rest day.');
         });
+
+        // Preference editing handlers
+        const togglePrefsBtn = document.getElementById('togglePrefsBtn');
+        const prefsForm = document.getElementById('prefsForm');
+        const cancelPrefsBtn = document.getElementById('cancelPrefsBtn');
+
+        if (togglePrefsBtn && prefsForm) {
+          togglePrefsBtn.addEventListener('click', () => {
+            if (!userData?.preferences) {
+              alert('Load your account first');
+              return;
+            }
+            prefsForm.classList.toggle('hidden');
+          });
+        }
+
+        if (cancelPrefsBtn && prefsForm) {
+          cancelPrefsBtn.addEventListener('click', () => {
+            prefsForm.classList.add('hidden');
+          });
+        }
+
+        if (prefsForm) {
+          prefsForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (!userData?.id) {
+              alert('Load your account first');
+              return;
+            }
+
+            const mode = document.getElementById('prefMode').value;
+            const workoutType = document.getElementById('prefType').value;
+            const intensity = document.getElementById('prefIntensity').value;
+            const lengthMinutes = parseInt(document.getElementById('prefLength').value || '20', 10);
+            const activeDaysRaw = document.getElementById('prefActiveDays').value || '';
+            const weekdayStart = document.getElementById('prefWeekdayStart').value || '08:00';
+            const weekdayEnd = document.getElementById('prefWeekdayEnd').value || '20:00';
+            const weekendStart = document.getElementById('prefWeekendStart').value || '09:00';
+            const weekendEnd = document.getElementById('prefWeekendEnd').value || '21:00';
+            const emailEnabled = document.getElementById('prefEmailEnabled').checked;
+            const smsEnabled = document.getElementById('prefSmsEnabled').checked;
+
+            const activeDays = activeDaysRaw
+              .split(',')
+              .map((d) => d.trim())
+              .filter((d) => d.length > 0);
+
+            const payload = {
+              mode,
+              workoutType,
+              intensity,
+              lengthMinutes,
+              activeDays,
+              weekdayWindow: { start: weekdayStart, end: weekdayEnd },
+              weekendWindow: { start: weekendStart, end: weekendEnd },
+              emailEnabled,
+              smsEnabled
+            };
+
+            try {
+              const resp = await fetch(`${API_BASE}/preferences/${encodeURIComponent(userData.id)}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+              if (!resp.ok) {
+                const text = await resp.text();
+                throw new Error(text || 'Failed to save preferences');
+              }
+              const updatedPrefs = await resp.json();
+              userData.preferences = updatedPrefs;
+              displayUserInfo();
+              prefsForm.classList.add('hidden');
+              alert('Preferences updated.');
+            } catch (err) {
+              console.error('Failed to save preferences', err);
+              alert('Failed to save preferences. Please try again.');
+            }
+          });
+        }
       });
     </script>
   </body>

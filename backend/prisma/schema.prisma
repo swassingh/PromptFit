@@ -72,6 +72,7 @@ model Workout {
   workoutType  WorkoutType
   payload      Json
   deliveredAt  DateTime?
+  completedAt  DateTime?
   createdAt    DateTime    @default(now())
   user         User        @relation(fields: [userId], references: [id])
   deliveries   DeliveryLog[]

@@ -89,7 +89,8 @@ export async function getUserAnalytics(req: Request, res: Response) {
         category: w.category,
         workoutType: w.workoutType,
         createdAt: w.createdAt,
-        deliveredAt: w.deliveredAt
+        deliveredAt: w.deliveredAt,
+        completedAt: w.completedAt
       })),
       delivery: {
         email: {

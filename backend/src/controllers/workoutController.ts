@@ -310,3 +310,21 @@ export async function sendExistingWorkout(req: Request, res: Response) {
   }
 }
 
+export async function completeWorkout(req: Request, res: Response) {
+  try {
+    const { workoutId } = req.body;
+    if (!workoutId) {
+      return res.status(400).json({ error: 'workoutId required' });
+    }
+
+    const workout = await prisma.workout.update({
+      where: { id: workoutId },
+      data: { completedAt: new Date() }
+    });
+
+    res.json({ success: true, workout });
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to mark workout complete', details: (error as Error).message });
+  }
+}
+
