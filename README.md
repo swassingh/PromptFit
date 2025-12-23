@@ -15,5 +15,8 @@ backend/   # Node.js + Express + Prisma API, schedulers, integrations
 frontend/  # Dashboard SPA (Tailwind, Chart.js, vanilla JS)
 ```
 
-Refer to `ARCHITECTURE.md` for system design details and to `frontend/dashboard.html` for the SPA implementation.
+Refer to:
+- `ARCHITECTURE.md` for system design details
+- `WORKFLOW.md` for visual workflow diagrams
+- `frontend/dashboard.html` for the SPA implementation
 
